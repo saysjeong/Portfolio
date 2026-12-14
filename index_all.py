@@ -66,11 +66,10 @@ st.markdown("---")
 # 프로젝트 2
 with st.container():
     st.markdown("### 2. 건축도면 등의 면적 계산기")
-    st.write("**사용 기술:** Python, Requests, Streamlit")
+    st.write("**사용 기술:** Html")
         
     st.link_button(
-        label="(프로젝트 2) 건축도면 면적 계산 바로가기",
-        url="/app/static/cal_area.html"
+        label="(프로젝트 2) 건축도면 면적 계산 바로가기", url="/app/static/cal_area.html"
 )
 
 # 6. 하단 푸터
