@@ -65,7 +65,7 @@ with st.container():
     st.write("**사용 기술:** Html")
     st.write("Open API를 활용해 최신 개별공시지가를 확인할 수 있습니다.")
     st.link_button(
-        label="(프로젝트 2) 건축도면 면적 계산 바로가기", "/main/static/cal_area.html")
+        label="(프로젝트 2) 건축도면 면적 계산 바로가기", url="/app/static/cal_area.html")
 
 # 6. 하단 푸터
 st.markdown("---")
