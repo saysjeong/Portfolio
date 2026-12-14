@@ -9,7 +9,7 @@ st.set_page_config(
 
 # 2. 사이드바 (프로필 및 연락처 정보)
 with st.sidebar:
-    st.image("/app/me.png", caption="프로필 사진")
+    st.image("me.png", caption="프로필 사진")
     st.title("정윤성")
     st.markdown("**Junior Python Developer**")
     
