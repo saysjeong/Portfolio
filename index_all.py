@@ -53,12 +53,9 @@ with st.container():
     st.markdown("### 1. 개별공시지가 조회 시스템")
     st.write("**사용 기술:** Python, Streamlit")
     st.write("Open API를 활용해 최신 개별공시지가를 확인할 수 있습니다.")
-    # 프로젝트 관련 링크나 버튼을 추가할 수 있습니다.
-    # st.button("프로젝트 1 상세보기", key="p1")
-    
     st.link_button(
-        label="(프로젝트 1) 개별공시지가 조회 시스템 바로가기", url="https://landpriceproject-4aem4x4hcrskcadpxbaxb3.streamlit.app/")
-
+        label="(프로젝트 1) 개별공시지가 조회 시스템 바로가기", url="https://landpriceproject-4aem4x4hcrskcadpxbaxb3.streamlit.app/"
+    )
 
 st.markdown("---")
 
@@ -66,7 +63,7 @@ st.markdown("---")
 with st.container():
     st.markdown("### 2. 건축도면 등의 면적 계산기")
     st.write("**사용 기술:** Html")
-        
+    st.write("Open API를 활용해 최신 개별공시지가를 확인할 수 있습니다.")
     st.link_button(
         label="(프로젝트 2) 건축도면 면적 계산 바로가기", "/main/static/cal_area.html")
 
