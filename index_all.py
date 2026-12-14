@@ -71,7 +71,7 @@ with st.container():
         
     st.link_button(
         label="(프로젝트 2) 건축도면 면적 계산 바로가기",
-        url="/cal_area.html"
+        url="main/cal_area.html"
 )
 
 # 6. 하단 푸터
