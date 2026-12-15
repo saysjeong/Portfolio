@@ -50,22 +50,27 @@ st.subheader("🚀 Projects")
 
 # 프로젝트 1
 with st.container():
-    st.markdown("### 1. 개별공시지가 조회 시스템")
-    st.write("**사용 기술:** Python, Streamlit")
-    st.write("Open API를 활용해 최신 개별공시지가를 확인할 수 있습니다.")
-    st.link_button(
-        label="(프로젝트 1) 개별공시지가 조회 시스템 바로가기", url="./price_search.py"
+    col1, col2 = st.columns([7,3])
+    with col1:
+        st.markdown("### 1. 개별공시지가 조회 시스템")
+    with col2:        
+        st.link_button(
+        label="(바로가기)", url="./price_search.py"
     )
+    st.write("Open API를 활용해 최신 개별공시지가를 확인할 수 있습니다.")
 
 st.markdown("---")
 
 # 프로젝트 2
 with st.container():
-    st.markdown("### 2. 건축도면 등의 면적 계산기")
-    st.write("**사용 기술:** Html")
+    col1, col2 = st.columns([7,3])
+    with col1:
+        st.markdown("### 2. 건축도면 등의 면적 계산기")
+    with col2:
+        st.link_button(
+        label="(바로가기)", url="./cal_area.html")
     st.write("건축도면을 보면서 면적 계산을 하여 건축 면적 제외 영역을 파악할 수 있습니다.")
-    st.link_button(
-        label="(프로젝트 2) 건축도면 면적 계산 바로가기", url="./cal_area.html")
+    
 
 # 6. 하단 푸터
 st.markdown("---")
