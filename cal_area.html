@@ -132,6 +132,9 @@
     const ctx = canvas.getContext('2d');
     const snapToggle = document.getElementById('snapToggle');
 
+    const PADDING = 30; // 격자와 캔버스 테두리 사이 여백(px)
+
+
     let totalWidthM = 10;
     let totalHeightM = 8;
     let pixelsPerMeter = 80;
@@ -153,43 +156,49 @@
       const maxCanvasHeight = 640;
       pixelsPerMeter = Math.min(maxCanvasWidth / totalWidthM, maxCanvasHeight / totalHeightM);
 
-      canvas.width = Math.round(totalWidthM * pixelsPerMeter);
-      canvas.height = Math.round(totalHeightM * pixelsPerMeter);
+      canvas.width = Math.round(totalWidthM * pixelsPerMeter) + PADDING * 2;
+      canvas.height = Math.round(totalHeightM * pixelsPerMeter) + PADDING * 2;
 
       resetPoints();
     }
 
     function toPx(meterVal) {
-      return meterVal * pixelsPerMeter;
+      return PADDING + meterVal * pixelsPerMeter;
     }
 
     function getMeterPos(e) {
-      const rect = canvas.getBoundingClientRect();
-      let mx = (e.clientX - rect.left) / pixelsPerMeter;
-      let my = (e.clientY - rect.top) / pixelsPerMeter;
+  const rect = canvas.getBoundingClientRect();
 
-      if (snapToggle.checked) {
-        mx = Math.round(mx * 10) / 10;
-        my = Math.round(my * 10) / 10;
-      }
+  // 캔버스 테두리와 격자 여백을 빼서 도면상의 좌표로 변환
+  const pxX = e.clientX - rect.left - canvas.clientLeft - PADDING;
+  const pxY = e.clientY - rect.top - canvas.clientTop - PADDING;
 
-      mx = Math.max(0, Math.min(totalWidthM, mx));
-      my = Math.max(0, Math.min(totalHeightM, my));
+  let mx = pxX / pixelsPerMeter;
+  let my = pxY / pixelsPerMeter;
 
-      if ((e.shiftKey || e.ctrlKey) && points.length > 0) {
-        const last = points[points.length - 1];
-        const dx = Math.abs(mx - last.x);
-        const dy = Math.abs(my - last.y);
+  if (snapToggle.checked) {
+    mx = Math.round(mx * 10) / 10;
+    my = Math.round(my * 10) / 10;
+  }
 
-        if (dx >= dy) {
-          my = last.y;
-        } else {
-          mx = last.x;
-        }
-      }
+  // 도면 경계 안으로 제한
+  mx = Math.max(0, Math.min(totalWidthM, mx));
+  my = Math.max(0, Math.min(totalHeightM, my));
 
-      return { x: mx, y: my };
+  if ((e.shiftKey || e.ctrlKey) && points.length > 0) {
+    const last = points[points.length - 1];
+    const dx = Math.abs(mx - last.x);
+    const dy = Math.abs(my - last.y);
+
+    if (dx >= dy) {
+      my = last.y;
+    } else {
+      mx = last.x;
     }
+  }
+
+  return { x: mx, y: my };
+}
 
     function draw() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -198,24 +207,24 @@
       const totalRows = Math.round(totalHeightM * 10);
 
       for (let i = 0; i <= totalCols; i++) {
-        const x = toPx(i / 10);
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, canvas.height);
-        ctx.strokeStyle = (i % 10 === 0) ? '#cbd5e1' : '#f1f5f9';
-        ctx.lineWidth = (i % 10 === 0) ? 1.2 : 1;
-        ctx.stroke();
-      }
+  const x = toPx(i / 10);
+  ctx.beginPath();
+  ctx.moveTo(x, PADDING);
+  ctx.lineTo(x, PADDING + totalHeightM * pixelsPerMeter);
+  ctx.strokeStyle = (i % 10 === 0) ? '#cbd5e1' : '#f1f5f9';
+  ctx.lineWidth = (i % 10 === 0) ? 1.2 : 1;
+  ctx.stroke();
+}
 
-      for (let j = 0; j <= totalRows; j++) {
-        const y = toPx(j / 10);
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(canvas.width, y);
-        ctx.strokeStyle = (j % 10 === 0) ? '#cbd5e1' : '#f1f5f9';
-        ctx.lineWidth = (j % 10 === 0) ? 1.2 : 1;
-        ctx.stroke();
-      }
+for (let j = 0; j <= totalRows; j++) {
+  const y = toPx(j / 10);
+  ctx.beginPath();
+  ctx.moveTo(PADDING, y);
+  ctx.lineTo(PADDING + totalWidthM * pixelsPerMeter, y);
+  ctx.strokeStyle = (j % 10 === 0) ? '#cbd5e1' : '#f1f5f9';
+  ctx.lineWidth = (j % 10 === 0) ? 1.2 : 1;
+  ctx.stroke();
+}
 
       if (points.length > 0) {
         ctx.beginPath();
