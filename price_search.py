@@ -1,13 +1,13 @@
 import streamlit as st
-import os
+
 import pandas as pd
 import requests
 import time
 from datetime import datetime
 
 
-API_KEY = os.environ.get("API_KEY","")
-API_TO_DATE = os.environ.get("api_to_date", "")
+API_KEY = st.secrets.get("API_KEY","")
+API_TO_DATE = st.secrets.get("api_to_date", "")
 
 
 # =========================================================
