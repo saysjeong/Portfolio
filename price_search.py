@@ -155,9 +155,10 @@ def get_pnu(address, api_key):
     try:
 
         response = requests.get(
-            url,
-            params=params,
-            timeout=10
+            RELAY_URL,
+            params={**params, "path": "address"},
+            headers=RELAY_HEADERS,
+            timeout=15
         )
 
         data = response.json()
@@ -194,9 +195,10 @@ def get_land_price(pnu, api_key, year):
     try:
 
         response = requests.get(
-            url,
-            params=params,
-            timeout=10
+            RELAY_URL,
+            params={**params, "path": "price"},
+            headers=RELAY_HEADERS,
+            timeout=15
         )
 
         data = response.json()
