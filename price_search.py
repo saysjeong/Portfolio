@@ -339,16 +339,16 @@ with st.container(border=True):
                             st.write(result["date"])
                         with col4:
                             st.write("**확인주소**")
-                            st.write("**PNU**")
                             st.write("**개별공시지가**")
+                            st.write("**PNU**")
                         with col5:
-                            st.write(result["legal_dong"] + " " + result["parcel"])
-                            st.write(pnu)                  
+                            st.write(result["legal_dong"] + " " + result["parcel"])                            
                             if result["price"] != "":
                                 price_text = f'{int(result["price"]):,}원/㎡'
                             else:
                                 price_text = "확인되지 않음"                    
                             st.write(price_text)                   
+                            st.write(pnu)
 
 
 # =========================================================
