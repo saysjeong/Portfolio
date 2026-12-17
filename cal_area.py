@@ -368,7 +368,7 @@ st.set_page_config(page_title="건축 도면 면적 계산기", layout="wide")
 st.html("""
 <style>
   header[data-testid="stHeader"] { display: none; }
-  [data-testid="stMainBlockContainer"] { padding-top: 0.1rem; padding-bottom: 0.5rem; }
+  [data-testid="stMainBlockContainer"] { padding-top: 0.1rem; padding-bottom: 0.1rem; }
 </style>
 """)
 st.iframe(APP_HTML, height=920)
