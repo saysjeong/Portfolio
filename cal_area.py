@@ -365,4 +365,9 @@ for (let j = 0; j <= totalRows; j++) {
 """
 
 st.set_page_config(page_title="건축 도면 면적 계산기", layout="wide")
+st.html("""
+<style>
+  header[data-testid="stHeader"] { display: none; }
+</style>
+""")
 st.iframe(APP_HTML, height=920)
