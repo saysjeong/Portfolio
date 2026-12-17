@@ -23,6 +23,7 @@ st.set_page_config(
 
 st.markdown("""
 <style>
+header[data-testid="stHeader"] { display: none; }
 
 /* 화면 여백 */
 .block-container {
