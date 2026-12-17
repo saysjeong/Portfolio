@@ -12,16 +12,17 @@ APP_HTML = r"""<!DOCTYPE html>
   <meta charset="UTF-8" />
   <title>건축 도면 면적 계산기 (10cm 격자)</title>
   <style>
+    [data-testid="stMainBlockContainer"] { padding-top: 0.5rem; padding-bottom: 0.5rem; }
     body {
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
       margin: 0;
-      padding: 24px 20px;
+      padding: 8px 20px;
       background-color: #f9fafb;
       color: #111827;
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-height: 100vh;
+    #  min-height: 100vh;
       box-sizing: border-box;
     }
     .container {
@@ -371,4 +372,4 @@ st.html("""
   [data-testid="stMainBlockContainer"] { padding-top: 0.1rem; padding-bottom: 0.1rem; }
 </style>
 """)
-st.iframe(APP_HTML, height=920)
+st.iframe(APP_HTML, height="content")
