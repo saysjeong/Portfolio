@@ -27,7 +27,7 @@ header[data-testid="stHeader"] { display: none; }
 
 /* 화면 여백 */
 .block-container {
-    padding-top: 2.5rem !important;
+    padding-top: 1rem !important;
     padding-bottom: 1rem !important;
     padding-left: 2rem !important;
     padding-right: 2rem !important;
