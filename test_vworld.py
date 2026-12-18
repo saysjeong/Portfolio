@@ -1,23 +1,26 @@
 import requests
 import streamlit as st
 
-st.title("VWorld 중계 테스트")
+st.title("중계 진단")
+addr = st.text_input("지번 주소", "서울특별시 중구 태평로1가 31")
 
-if st.button("테스트 실행"):
-    params = {
-        "service": "address",
-        "request": "getcoord",
-        "type": "road",
-        "address": "서울특별시 중구 세종대로 110",
-    }
-    try:
+base = {"service": "address", "request": "getcoord", "address": addr}
+cases = {
+    "A 최소 (type=parcel)": {**base, "type": "parcel"},
+    "B type=PARCEL": {**base, "type": "PARCEL"},
+    "C 앱과 동일": {**base, "version": "2.0", "crs": "epsg:4326",
+                  "refine": "true", "simple": "false",
+                  "format": "json", "type": "PARCEL"},
+}
+
+if st.button("진단 실행"):
+    for name, p in cases.items():
         r = requests.get(
             st.secrets["RELAY_URL"],
-            params=params,
+            params={**p, "path": "address"},
             headers={"x-relay-token": st.secrets["RELAY_TOKEN"]},
             timeout=15,
         )
-        st.write("상태 코드:", r.status_code)
-        st.code(r.text[:500])
-    except requests.RequestException as e:
-        st.error(f"연결 실패: {type(e).__name__}")
+        html = "<!DOCTYPE" in r.text[:50]
+        st.write(name, "| 상태:", r.status_code, "| HTML 응답:", html)
+        st.code(r.text[:150])
