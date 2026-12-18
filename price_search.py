@@ -6,7 +6,7 @@ import time
 from datetime import datetime
 
 
-API_KEY = st.secrets.get("api_key","")
+#API_KEY = st.secrets.get("api_key","")
 API_TO_DATE = st.secrets.get("api_to_date", "")
 RELAY_URL = st.secrets["RELAY_URL"]
 RELAY_HEADERS = {"x-relay-token": st.secrets["RELAY_TOKEN"]}
