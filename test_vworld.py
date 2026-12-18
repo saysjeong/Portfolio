@@ -11,6 +11,8 @@ cases = {
     "C 앱과 동일": {**base, "version": "2.0", "crs": "epsg:4326",
                   "refine": "true", "simple": "false",
                   "format": "json", "type": "PARCEL"},
+    "D 도로명(성공했던 요청)": {"service": "address", "request": "getcoord",
+                  "type": "road", "address": "서울특별시 중구 세종대로 110"},
 }
 
 if st.button("진단 실행"):
@@ -24,3 +26,8 @@ if st.button("진단 실행"):
         html = "<!DOCTYPE" in r.text[:50]
         st.write(name, "| 상태:", r.status_code, "| HTML 응답:", html)
         st.code(r.text[:150])
+        
+if st.button("중계 서버 지역 확인"):
+    r = requests.get(st.secrets["RELAY_URL"], params={"path": "debug"},
+                     headers={"x-relay-token": st.secrets["RELAY_TOKEN"]}, timeout=15)
+    st.write(r.text)
