@@ -25,7 +25,9 @@ if st.button("진단 실행"):
         )
         html = "<!DOCTYPE" in r.text[:50]
         st.write(name, "| 상태:", r.status_code, "| HTML 응답:", html)
-        st.code(r.text[:150])
+        import re
+        txt = re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", r.text, flags=re.S)
+        st.code(re.sub(r"\s+", " ", txt)[:300])
         
 if st.button("중계 서버 지역 확인"):
     r = requests.get(st.secrets["RELAY_URL"], params={"path": "debug"},
