@@ -149,7 +149,7 @@ def get_pnu(address, api_key):
         "refine": "true",
         "simple": "false",
         "format": "json",
-        "type": "PARCEL",
+        "type": "parcel",
         "key": api_key
     }
 
