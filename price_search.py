@@ -10,8 +10,30 @@ API_KEY = st.secrets.get("api_key","")
 API_TO_DATE = st.secrets.get("api_to_date", "")
 
 #st.write("읽힌 Secrets 키:", list(st.secrets.keys()))
-RELAY_URL = st.secrets["RELAY_URL"]
-RELAY_HEADERS = {"x-relay-token": st.secrets["RELAY_TOKEN"]}
+#RELAY_URL = st.secrets["RELAY_URL"]
+#RELAY_HEADERS = {"x-relay-token": st.secrets["RELAY_TOKEN"]}
+
+import time
+
+def get_secret(name, retries=3, wait=1.5):
+    for _ in range(retries):
+        value = st.secrets.get(name)
+        if value:
+            return value
+        time.sleep(wait)
+    return None
+
+RELAY_URL = get_secret("RELAY_URL")
+RELAY_TOKEN = get_secret("RELAY_TOKEN")
+
+if not RELAY_URL or not RELAY_TOKEN:
+    st.error("설정값(Secrets)을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.")
+    if st.button("다시 시도"):
+        st.rerun()
+    st.stop()
+
+RELAY_HEADERS = {"x-relay-token": RELAY_TOKEN}
+
 
 # =========================================================
 # 기본 설정
