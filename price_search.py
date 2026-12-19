@@ -163,7 +163,7 @@ def get_pnu(address, api_key):
             headers=RELAY_HEADERS,
             timeout=15
         )
-        st.write(response.status_code, response.text[:500])     ##########
+     #   st.write(response.status_code, response.text[:500])     ##########
         data = response.json()
 
         if data["response"]["status"] != "OK":
