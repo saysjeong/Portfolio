@@ -84,7 +84,7 @@ APP_HTML = r"""<!DOCTYPE html>
       background: #1d4ed8;                                                /*                                                */
     }
     .hint {
-      font-size: 15px;
+      font-size: 13px;
       color: #6b7280;
     }
     .info-box {
