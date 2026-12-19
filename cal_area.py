@@ -76,8 +76,8 @@ APP_HTML = r"""<!DOCTYPE html>
       background: #f3f4f6;                                                /*                                                */
     }
     button.primary {
-      background: #2563eb;                                                /*                                               */
-      color: #ffffff;
+      background: #2563eb;                                                /*  도면크기적용 버튼   */
+   /*   color: #ffffff;   
       border-color: #2563eb;
     }
     button.primary:hover {
