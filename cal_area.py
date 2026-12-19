@@ -43,7 +43,7 @@ APP_HTML = r"""<!DOCTYPE html>
       align-items: center;
       margin-bottom: 14px;
       flex-wrap: wrap;
-      background: #ffffff;                                                <!--                                                -->
+      # background: #ffffff;                                                <!--                                                -->
       padding: 12px 16px;
       border: 1px solid #d1d5db;
       border-radius: 8px;
