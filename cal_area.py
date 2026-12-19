@@ -44,7 +44,7 @@ APP_HTML = r"""<!DOCTYPE html>
       margin-bottom: 14px;
       flex-wrap: wrap;
       background: #ffffff;                                                /* 툴 바 배경  */
-      padding: 12px 20px !important;
+      padding: 10px 30px !important;
       border: 1px solid #d1d5db;
       border-radius: 8px;
       width: 100%;
