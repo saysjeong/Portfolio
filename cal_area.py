@@ -18,7 +18,7 @@ APP_HTML = r"""<!DOCTYPE html>
       margin: 0;
       padding: 8px 20px;
      /* background-color: #f9fafb;  */                                             /*  틀 외 배경     */
-     /* color: #111827; */
+      color: #111827; 
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -43,7 +43,7 @@ APP_HTML = r"""<!DOCTYPE html>
       align-items: center;
       margin-bottom: 14px;
       flex-wrap: wrap;
-      background: #ffffff;                                                /* 툴 바 배경  */
+    /*  background: #ffffff;                                                /* 툴 바 배경  */
       padding: 12px 16px !important;
       border: 1px solid #d1d5db;
       border-radius: 8px;
