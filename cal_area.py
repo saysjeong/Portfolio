@@ -22,7 +22,7 @@ APP_HTML = r"""<!DOCTYPE html>
       display: flex;
       flex-direction: column;
       align-items: center;
-    #  min-height: 100vh;
+      min-height: 100vh;
       box-sizing: border-box;
     }
     .container {
