@@ -98,7 +98,7 @@ APP_HTML = r"""<!DOCTYPE html>
     }
     canvas {
       border: 1px solid #9ca3af;
-      background: #ffffff;
+<!--      background: #ffffff;   -->
       cursor: crosshair;
       display: block;
     }
@@ -108,7 +108,7 @@ APP_HTML = r"""<!DOCTYPE html>
 
   <div class="container">
     <h2>건축 도면 면적 계산기 (10cm 격자)</h2>
-#    st.title("🏠 개별공시지가 조회 시스템(ver 0.9)")
+<!--    st.title("🏠 개별공시지가 조회 시스템(ver 0.9)")   -->
 
     <div class="toolbar">
       <div class="size-group">
