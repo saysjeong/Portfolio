@@ -47,7 +47,7 @@ APP_HTML = r"""<!DOCTYPE html>
       padding: 12px 16px;
       border: 1px solid #d1d5db;
       border-radius: 8px;
-      width: 110%;
+      width: 100%;
       box-sizing: border-box;
     }
     .size-group {
