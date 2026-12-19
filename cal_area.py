@@ -67,7 +67,7 @@ APP_HTML = r"""<!DOCTYPE html>
       padding: 7px 14px;
       border: 1px solid #d1d5db;
       border-radius: 6px;
-      background: #ffffff;                                                <!--                                                -->
+     # background: #ffffff;                                                <!--                                                -->
       cursor: pointer;
       font-size: 14px;
       font-weight: 500;
