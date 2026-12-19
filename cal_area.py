@@ -17,12 +17,12 @@ APP_HTML = r"""<!DOCTYPE html>
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
       margin: 0;
       padding: 8px 20px;
-      background-color: #f9fafb;                                                <!--  틀 외 배경     -->
+      background-color: #f9fafb;                                               /*  틀 외 배경     */
       color: #111827;
       display: flex;
       flex-direction: column;
       align-items: center;
-    #  min-height: 100vh;
+      min-height: 100vh;
       box-sizing: border-box;
     }
     .container {
@@ -43,7 +43,7 @@ APP_HTML = r"""<!DOCTYPE html>
       align-items: center;
       margin-bottom: 14px;
       flex-wrap: wrap;
-      background: #ffffff;                                                <!-- 툴 바 배경  -->
+      background: #ffffff;                                                /* 툴 바 배경  */
       padding: 12px 16px !important;
       border: 1px solid #d1d5db;
       border-radius: 8px;
@@ -67,21 +67,21 @@ APP_HTML = r"""<!DOCTYPE html>
       padding: 7px 14px;
       border: 1px solid #d1d5db;
       border-radius: 6px;
-      background: #ffffff;                                                <!--                                                -->
+      background: #ffffff;                                                /*                                                */
       cursor: pointer;
       font-size: 14px;
       font-weight: 500;
     }
     button:hover {
-      background: #f3f4f6;                                                <!--                                                -->
+      background: #f3f4f6;                                                /*                                                */
     }
     button.primary {
-      background: #2563eb;                                                <!--                                                -->
+      background: #2563eb;                                                /*                                               */
       color: #ffffff;
       border-color: #2563eb;
     }
     button.primary:hover {
-      background: #1d4ed8;                                                <!--                                                -->
+      background: #1d4ed8;                                                /*                                                */
     }
     .hint {
       font-size: 13px;
@@ -98,7 +98,7 @@ APP_HTML = r"""<!DOCTYPE html>
     }
     canvas {
       border: 1px solid #9ca3af;
-      background: #ffffff;                                                <!--                                                -->   
+      background: #ffffff;                                                /*                                                */
       cursor: crosshair;
       display: block;
     }
