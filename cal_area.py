@@ -105,9 +105,8 @@ APP_HTML = r"""<!DOCTYPE html>
   </style>
 </head>
 <body>
-    <h2>건축 도면 면적 계산기 (10cm 격자)</h2>
   <div class="container">
-
+    <h2>건축 도면 면적 계산기 (10cm 격자)</h2>
     <div class="toolbar">
       <div class="size-group">
         <label>가로(m):</label>
