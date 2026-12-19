@@ -107,8 +107,8 @@ APP_HTML = r"""<!DOCTYPE html>
 <body>
 
   <div class="container">
-#    <h2>건축 도면 면적 계산기 (10cm 격자)</h2>
-    st.title("🏠 개별공시지가 조회 시스템(ver 0.9)")
+    <h2>건축 도면 면적 계산기 (10cm 격자)</h2>
+#    st.title("🏠 개별공시지가 조회 시스템(ver 0.9)")
 
     <div class="toolbar">
       <div class="size-group">
