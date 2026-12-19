@@ -98,7 +98,7 @@ APP_HTML = r"""<!DOCTYPE html>
     }
     canvas {
       border: 1px solid #9ca3af;
-<!--      background: #ffffff;   -->
+      background: #ffffff;   
       cursor: crosshair;
       display: block;
     }
