@@ -43,7 +43,7 @@ APP_HTML = r"""<!DOCTYPE html>
       align-items: center;
       margin-bottom: 14px;
       flex-wrap: wrap;
-    /*  background: #ffffff;                                                /* 툴 바 배경  */
+      background: #ffffff;                                                /* 툴 바 배경  */
       padding: 12px 16px !important;
       border: 1px solid #d1d5db;
       border-radius: 8px;
@@ -67,7 +67,7 @@ APP_HTML = r"""<!DOCTYPE html>
       padding: 7px 14px;
       border: 1px solid #d1d5db;
       border-radius: 6px;
-      background: #ffffff;                                                /*                                                */
+    /*  background: #ffffff;                                                /*                                                */
       cursor: pointer;
       font-size: 14px;
       font-weight: 500;
