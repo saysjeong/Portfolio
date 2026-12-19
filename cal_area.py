@@ -17,7 +17,7 @@ APP_HTML = r"""<!DOCTYPE html>
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
       margin: 0;
       padding: 8px 20px;
-  <!--    background-color: #f9fafb;                                                <!--                                                -->
+      background-color: #f9fafb;                                                <!--                                                -->
       color: #111827;
       display: flex;
       flex-direction: column;
