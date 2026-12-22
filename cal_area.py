@@ -140,7 +140,10 @@ APP_HTML = r"""<!DOCTYPE html>
     const ctx = canvas.getContext('2d');
     const snapToggle = document.getElementById('snapToggle');
 
-    const PADDING = 30; // 격자와 캔버스 테두리 사이 여백(px)
+    const PADDING_X = 70; // 격자와 캔버스 테두리 사이 좌우 여백(px)
+    const PADDING_Y = 30; // 격자와 캔버스 테두리 사이 상하 여백(px)
+    const SHORT_LENGTH_M = 0.5; // 이 길이 이하의 선은 길이를 도형 바깥쪽에 표시
+    const LABEL_GAP = 8; // 짧은 선과 길이 표시 사이 간격(px)
 
 
     let totalWidthM = 10;
@@ -160,26 +163,30 @@ APP_HTML = r"""<!DOCTYPE html>
       totalWidthM = w;
       totalHeightM = h;
 
-      const maxCanvasWidth = 960;
+      const maxCanvasWidth = 1020 - PADDING_X * 2; // 여백 포함 전체 폭은 기존과 동일
       const maxCanvasHeight = 640;
       pixelsPerMeter = Math.min(maxCanvasWidth / totalWidthM, maxCanvasHeight / totalHeightM);
 
-      canvas.width = Math.round(totalWidthM * pixelsPerMeter) + PADDING * 2;
-      canvas.height = Math.round(totalHeightM * pixelsPerMeter) + PADDING * 2;
+      canvas.width = Math.round(totalWidthM * pixelsPerMeter) + PADDING_X * 2;
+      canvas.height = Math.round(totalHeightM * pixelsPerMeter) + PADDING_Y * 2;
 
       resetPoints();
     }
 
-    function toPx(meterVal) {
-      return PADDING + meterVal * pixelsPerMeter;
+    function toPxX(meterVal) {
+      return PADDING_X + meterVal * pixelsPerMeter;
+    }
+
+    function toPxY(meterVal) {
+      return PADDING_Y + meterVal * pixelsPerMeter;
     }
 
     function getMeterPos(e) {
   const rect = canvas.getBoundingClientRect();
 
   // 캔버스 테두리와 격자 여백을 빼서 도면상의 좌표로 변환
-  const pxX = e.clientX - rect.left - canvas.clientLeft - PADDING;
-  const pxY = e.clientY - rect.top - canvas.clientTop - PADDING;
+  const pxX = e.clientX - rect.left - canvas.clientLeft - PADDING_X;
+  const pxY = e.clientY - rect.top - canvas.clientTop - PADDING_Y;
 
   let mx = pxX / pixelsPerMeter;
   let my = pxY / pixelsPerMeter;
@@ -215,20 +222,20 @@ APP_HTML = r"""<!DOCTYPE html>
       const totalRows = Math.round(totalHeightM * 10);
 
       for (let i = 0; i <= totalCols; i++) {
-  const x = toPx(i / 10);
+  const x = toPxX(i / 10);
   ctx.beginPath();
-  ctx.moveTo(x, PADDING);
-  ctx.lineTo(x, PADDING + totalHeightM * pixelsPerMeter);
+  ctx.moveTo(x, PADDING_Y);
+  ctx.lineTo(x, PADDING_Y + totalHeightM * pixelsPerMeter);
   ctx.strokeStyle = (i % 10 === 0) ? '#cbd5e1' : '#f1f5f9';
   ctx.lineWidth = (i % 10 === 0) ? 1.2 : 1;
   ctx.stroke();
 }
 
 for (let j = 0; j <= totalRows; j++) {
-  const y = toPx(j / 10);
+  const y = toPxY(j / 10);
   ctx.beginPath();
-  ctx.moveTo(PADDING, y);
-  ctx.lineTo(PADDING + totalWidthM * pixelsPerMeter, y);
+  ctx.moveTo(PADDING_X, y);
+  ctx.lineTo(PADDING_X + totalWidthM * pixelsPerMeter, y);
   ctx.strokeStyle = (j % 10 === 0) ? '#cbd5e1' : '#f1f5f9';
   ctx.lineWidth = (j % 10 === 0) ? 1.2 : 1;
   ctx.stroke();
@@ -236,9 +243,9 @@ for (let j = 0; j <= totalRows; j++) {
 
       if (points.length > 0) {
         ctx.beginPath();
-        ctx.moveTo(toPx(points[0].x), toPx(points[0].y));
+        ctx.moveTo(toPxX(points[0].x), toPxY(points[0].y));
         for (let i = 1; i < points.length; i++) {
-          ctx.lineTo(toPx(points[i].x), toPx(points[i].y));
+          ctx.lineTo(toPxX(points[i].x), toPxY(points[i].y));
         }
         if (points.length >= 3) {
           ctx.closePath();
@@ -250,15 +257,15 @@ for (let j = 0; j <= totalRows; j++) {
         ctx.stroke();
 
         for (let i = 1; i < points.length; i++) {
-          drawLengthLabel(points[i - 1], points[i], '#1e40af');
+          drawLengthLabel(points[i - 1], points[i], '#1e40af', points);
         }
         if (points.length >= 3) {
-          drawLengthLabel(points[points.length - 1], points[0], '#1e40af');
+          drawLengthLabel(points[points.length - 1], points[0], '#1e40af', points);
         }
 
         points.forEach((p, idx) => {
           ctx.beginPath();
-          ctx.arc(toPx(p.x), toPx(p.y), 5, 0, Math.PI * 2);
+          ctx.arc(toPxX(p.x), toPxY(p.y), 5, 0, Math.PI * 2);
           ctx.fillStyle = idx === 0 ? '#dc2626' : '#2563eb';
           ctx.fill();
         });
@@ -266,7 +273,7 @@ for (let j = 0; j <= totalRows; j++) {
 
       if (mousePos) {
         ctx.beginPath();
-        ctx.arc(toPx(mousePos.x), toPx(mousePos.y), 4, 0, Math.PI * 2);
+        ctx.arc(toPxX(mousePos.x), toPxY(mousePos.y), 4, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(220, 38, 38, 0.6)';
         ctx.fill();
 
@@ -274,35 +281,83 @@ for (let j = 0; j <= totalRows; j++) {
           const lastPoint = points[points.length - 1];
           ctx.beginPath();
           ctx.setLineDash([5, 5]);
-          ctx.moveTo(toPx(lastPoint.x), toPx(lastPoint.y));
-          ctx.lineTo(toPx(mousePos.x), toPx(mousePos.y));
+          ctx.moveTo(toPxX(lastPoint.x), toPxY(lastPoint.y));
+          ctx.lineTo(toPxX(mousePos.x), toPxY(mousePos.y));
           ctx.strokeStyle = '#dc2626';
           ctx.lineWidth = 1.5;
           ctx.stroke();
           ctx.setLineDash([]);
 
-          drawLengthLabel(lastPoint, mousePos, '#dc2626');
+          drawLengthLabel(lastPoint, mousePos, '#dc2626', [...points, mousePos]);
         }
       }
 
       updateInfo();
     }
 
-    function drawLengthLabel(p1, p2, color) {
+    // 점 (x, y)가 도형 안쪽인지 판정
+    function isInside(x, y, polygon) {
+      let inside = false;
+      for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+        const a = polygon[i];
+        const b = polygon[j];
+        if ((a.y > y) !== (b.y > y) &&
+            x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x) {
+          inside = !inside;
+        }
+      }
+      return inside;
+    }
+
+    // 선에 수직이면서 면적 바깥을 향하는 단위 방향
+    function outwardNormal(p1, p2, polygon) {
+      const dx = p2.x - p1.x;
+      const dy = p2.y - p1.y;
+      const len = Math.hypot(dx, dy);
+      let nx = dy / len;
+      let ny = -dx / len;
+
+      // 기본 방향은 위쪽(세로선은 왼쪽)
+      if (ny > 0 || (ny === 0 && nx > 0)) {
+        nx = -nx;
+        ny = -ny;
+      }
+
+      // 기본 방향이 도형 안쪽이면 반대로
+      const testX = (p1.x + p2.x) / 2 + nx * 0.001;
+      const testY = (p1.y + p2.y) / 2 + ny * 0.001;
+      if (polygon.length >= 3 && isInside(testX, testY, polygon)) {
+        nx = -nx;
+        ny = -ny;
+      }
+      return { x: nx, y: ny };
+    }
+
+    function drawLengthLabel(p1, p2, color, polygon) {
       const dx = p2.x - p1.x;
       const dy = p2.y - p1.y;
       const distM = Math.hypot(dx, dy);
       if (distM < 0.01) return;
 
-      const midX = toPx((p1.x + p2.x) / 2);
-      const midY = toPx((p1.y + p2.y) / 2);
+      let midX = toPxX((p1.x + p2.x) / 2);
+      let midY = toPxY((p1.y + p2.y) / 2);
       const text = `${distM.toFixed(2)}m`;
 
       ctx.font = 'bold 12px Pretendard, sans-serif';
       const textWidth = ctx.measureText(text).width;
 
+      // 짧은 선은 라벨을 바깥쪽으로 이동
+      if (Number(distM.toFixed(2)) <= SHORT_LENGTH_M) {
+        const n = outwardNormal(p1, p2, polygon);
+        const offset = LABEL_GAP
+          + Math.abs(n.x) * (textWidth / 2 + 4)
+          + Math.abs(n.y) * 9;
+        midX += n.x * offset;
+        midY += n.y * offset;
+      }
+
       ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-      ctx.fillRect(midX - textWidth / 2 - 4, midY - 10, textWidth + 8, 18);
+      ctx.fillRect(midX - textWidth / 2 - 4, midY - 9, textWidth + 8, 18);
 
       ctx.fillStyle = color;
       ctx.textAlign = 'center';
