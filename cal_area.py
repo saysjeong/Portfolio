@@ -142,7 +142,7 @@ APP_HTML = r"""<!DOCTYPE html>
 
     const PADDING_X = 70; // 격자와 캔버스 테두리 사이 좌우 여백(px)
     const PADDING_Y = 30; // 격자와 캔버스 테두리 사이 상하 여백(px)
-    const SHORT_LENGTH_M = 0.5; // 이 길이 이하의 선은 길이를 도형 바깥쪽에 표시
+    const SHORT_LENGTH_M = 0.7; // 이 길이 이하의 선은 길이를 도형 바깥쪽에 표시
     const LABEL_GAP = 8; // 짧은 선과 길이 표시 사이 간격(px)
 
 
